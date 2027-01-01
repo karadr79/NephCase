@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Üre kinetiği · NephCase</title>
+<meta name="author" content="Prof. Dr. Ekrem Kara"><meta name="theme-color" content="#d9eee6">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="simge/simge-180.png">
+<style>
+@font-face{font-family:AH;font-weight:400;font-display:swap;src:url(lib/atkinson-hyperlegible-next-latin-400-normal.woff2)}
+@font-face{font-family:AH;font-weight:400;font-display:swap;src:url(lib/atkinson-hyperlegible-next-latin-ext-400-normal.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:AH;font-weight:700;font-display:swap;src:url(lib/atkinson-hyperlegible-next-latin-700-normal.woff2)}
+@font-face{font-family:AH;font-weight:700;font-display:swap;src:url(lib/atkinson-hyperlegible-next-latin-ext-700-normal.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
+:root{--bg:#d9eee6;--card:#f6fcf9;--ink:#12393a;--mut:#41625f;--line:#a9cfc3;--blue:#2269a3;--sky:#c4dff0;--teal:#1d7a6c;--warn:#a2461c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.5 AH,system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 6px;font-weight:700}h2{font-size:20px;margin:0 0 10px}p{margin:0 0 10px;max-width:68ch}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.stage{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0 10px}
+svg{display:block;width:100%;height:clamp(200px,42vh,400px);background:var(--card);border-radius:14px}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font:13px AH,sans-serif;fill:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;text-align:center}
+.nums b{display:block;font-size:clamp(21px,5vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}.nums span{font-size:13px;color:var(--mut)}
+.nums .low b{color:var(--warn)}.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+@media(max-width:760px){.work{display:flex;flex-direction:column;align-items:stretch;gap:0}.work>section:first-child{display:contents}.work>section:last-child{order:1;margin:10px 0 24px}.verdict,.bars,#more{order:2}.stage .row{flex-wrap:nowrap}svg{height:155px}}
+</style>
+<p style="margin:0 0 4px"><a href="./" style="color:var(--blue);display:inline-block;padding:10px 0">← NephCase ana menüsü</a></p><h1>Üre kinetiği</h1><p>Reçeteyi değiştirin; üre eğrisi ve diyaliz dozu aynı anda güncellenir.</p>
+<div class="work"><section>
+<div class="stage">
+<div class="row"><button id="v-ses" aria-pressed="true">Seans</button><button id="v-wk" aria-pressed="false">Hafta</button><button id="pin" aria-pressed="false">Eğriyi sabitle</button></div>
+<svg id="chart" role="img" aria-label="Zamana göre serum üre eğrisi"></svg>
+<div class="nums" id="nums"></div></div>
+<style>.verdict{background:var(--sky);border-radius:14px;padding:14px 16px;margin-top:6px}.verdict p:last-child{margin:0}.bars{margin-top:22px}.bar{display:grid;grid-template-columns:minmax(0,11.5em) 1fr 3.4em;gap:10px;align-items:center;padding:5px 0}.bar i{display:block;height:16px;background:var(--blue);border-radius:4px}.bar b{text-align:right;font-variant-numeric:tabular-nums}dl{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:22px 0 0}dt{color:var(--mut)}dd{margin:0;font-weight:600;text-align:right}@media(max-width:480px){.bar{grid-template-columns:minmax(0,8.5em) 1fr 3.4em}}</style>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<div class="bars"><h2>Dozu en çok hangi değişiklik artırır?</h2><div id="bars"></div></div>
+<dl id="more"></dl>
+</section>
+<section><style>.f{padding:9px 0;border-bottom:1px solid var(--line)}.f label{display:flex;justify-content:space-between;gap:10px}.f output{font-weight:700;white-space:nowrap}input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--teal)}h3{font-size:16px;margin:18px 0 2px}#preset{width:100%}</style>
+<h2><label for="preset">Senaryo</label></h2><select id="preset"></select><p id="ptext" style="margin-top:8px"></p>
+<h3 id="fl">Haftalık seans sayısı</h3><div class="row" id="freq" role="group" aria-labelledby="fl"></div>
+<h3>Reçete</h3><div id="rx"></div><h3>Hasta</h3><div id="pt"></div></section></div>
+<style>details{background:var(--card);border-radius:14px;padding:4px 16px;margin-top:28px}summary{cursor:pointer;font-weight:600;padding:10px 0}li{margin-bottom:6px}ul{padding-left:20px;max-width:74ch}</style>
+<details><summary>Model, varsayımlar ve kaynaklar</summary><ul>
+<li>İki kompartmanlı, değişken hacimli model; kararlı haftalık döngü sayısal olarak çözülür (Runge-Kutta 4). Hücre içi hacim toplam vücut suyunun 2/3'ü, kompartmanlar arası katsayı 800 mL/dk alınmıştır (HEMO verisinde medyan 797 mL/dk).</li>
+<li>Diyalizör klirensi Michaels denklemiyle hesaplanır. Üre için etkin kan suyu akımı 0,86 × Qb kabul edilir; ultrafiltrasyonun konvektif katkısı eklenir.</li>
+<li>spKt/V = −ln(R − 0,008t) + (4 − 3,5R) × UF/ağırlık (Daugirdas II). Değerler haftanın ikinci seansına aittir. eKt/V, dengelenmiş üre ile aynı formülden bulunur.</li>
+<li>Standart Kt/V, haftalık üre üretiminin ortalama seans öncesi üreye oranıdır; UF ve rezidüel klirensi içerir.</li>
+<li>Vasküler erişim ve kardiyopulmoner resirkülasyon, diyalizör pıhtılaşması, seans kesintisi ve serum–plazma suyu farkı modele dâhil değildir. Gerçek hastada verilen doz genellikle daha düşüktür.</li>
+<li>Sonuçlar üre (mg/dL) olarak verilir; BUN = üre ÷ 2,14.</li>
+<li>Hedefler: KDOQI 2015 Hemodiyaliz Yeterliliği Kılavuzu, Am J Kidney Dis 2015;66(5):884-930, doi:10.1053/j.ajkd.2015.07.015. SUT ölçütü doğrulanmadığı için eklenmemiştir.</li></ul></details>
+<p style="margin-top:18px;color:var(--mut)">Eğitim amaçlı deneme sürümüdür; hastaya reçete düzenlemek için kullanılmaz.<br>© 2026 Prof. Dr. Ekrem Kara. Tüm hakları saklıdır.</p>
+</main><script src="js/ure-kinetigi.js"></script></body></html>
