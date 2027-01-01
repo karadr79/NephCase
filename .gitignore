@@ -1,0 +1,4 @@
+node_modules/
+_*.html
+.DS_Store
+vaka/danisman.json

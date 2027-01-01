@@ -1,0 +1,19 @@
+NephCase
+Telif hakkı (c) 2026 Prof. Dr. Ekrem Kara. Tüm hakları saklıdır.
+
+Bu eser 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur.
+Yazarın yazılı izni olmadan içerik, vaka, ses ve kodun tamamı ya da bir bölümü
+kopyalanamaz, çoğaltılamaz, değiştirilemez, yayımlanamaz, satılamaz, başka bir
+üründe veya yapay zekâ modeli eğitiminde kullanılamaz.
+
+Eser sahibinin erişim verdiği asistan, öğrenci ve öğretim üyeleri uygulamayı
+kişisel eğitim amacıyla kullanabilir ve derste ekrandan gösterebilir.
+
+Tıbbi uyarı: Uygulama eğitim amaçlıdır. Hastalar kurgudur; içerik klinik
+değerlendirmenin, güncel kılavuzların ve ürün bilgilerinin yerini tutmaz.
+
+Üçüncü taraf bileşenler kendi lisanslarına tabidir:
+- three.js: MIT, Copyright 2010-2025 three.js authors
+- Atkinson Hyperlegible Next, Sofia Sans: SIL Open Font License 1.1 (lib/OFL.txt)
+- MakeHuman taban modeli, KayKit Furniture Bits, Health Icons: CC0
+- Sesler Supertonic 3 ile yapay olarak üretildi (kod MIT, model OpenRAIL-M)
